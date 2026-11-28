@@ -40,6 +40,11 @@ header .logo {
     display: inline-block; /* keeps content centered */
 }
 
+.portal-link {
+    color: #fff;
+    text-underline-offset: 0.2em;
+}
+
 /* Adjust title and search bar spacing */
 header h1 {
     margin: 5px 0;

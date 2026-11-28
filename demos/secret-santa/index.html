@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create profiles for your Secret Santa gift exchange.">
+  <title>Secret Santa | Home Portal</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./secret-santa.js" defer></script>
+</head>
+<body>
+  <header class="shell site-header">
+    <a class="portal-link" href="../../">Home Portal</a>
+  </header>
+  <main class="shell">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Secret Santa</h1>
+        <p>A little holiday magic for your gift exchange.</p>
+      </div>
+      <div class="gift-art" aria-hidden="true">
+        <span class="sparkle sparkle-first">&#10022;</span>
+        <span class="sparkle sparkle-second">&#10022;</span>
+        <span class="gift"><span class="bow"></span></span>
+      </div>
+    </div>
+    <p id="load-error" role="alert" hidden></p>
+    <section id="group" class="people" aria-labelledby="people-title">
+      <div class="people-header">
+        <h2 id="people-title" tabindex="-1">Your group</h2>
+        <button id="add-person" class="button primary" type="button" disabled><span aria-hidden="true">+</span> Add person</button>
+      </div>
+      <ul id="profiles" class="profiles" role="list" hidden></ul>
+      <div id="empty-state" class="empty-state">
+        <h3>No profiles yet</h3>
+        <p>Add someone to start your gift exchange group.</p>
+      </div>
+      <section id="draw-panel" class="draw-panel" aria-labelledby="draw-title" hidden>
+        <h3 id="draw-title">Secret Santa draw</h3>
+        <p>Pass this device around to reveal one assignment at a time. This browser stores the assignments locally, and anyone using it can reveal them.</p>
+        <p id="draw-status" role="status"></p>
+        <p id="draw-error" class="action-error" role="alert" hidden></p>
+        <div class="draw-actions">
+          <button id="draw-names" class="button primary" type="button">Draw names</button>
+          <button id="open-assignments" class="button secondary" type="button" hidden>View assignments</button>
+        </div>
+      </section>
+      <noscript><p>Enable JavaScript to create and view profiles.</p></noscript>
+    </section>
+    <section id="profile" class="people" aria-labelledby="profile-name" hidden>
+      <a class="back-link" href="#group">Back to your group</a>
+      <div class="profile-panel">
+        <div class="profile-header">
+          <span id="profile-avatar" class="avatar" aria-hidden="true"></span>
+          <h2 id="profile-name" tabindex="-1"></h2>
+          <button id="edit-profile" class="button secondary" type="button">Edit profile</button>
+        </div>
+        <div class="profile-section">
+          <h3>Bio</h3>
+          <p id="profile-bio"></p>
+        </div>
+        <div class="profile-section">
+          <h3>Gift preferences</h3>
+          <div id="gift-preferences"></div>
+        </div>
+        <div class="profile-section">
+          <button id="remove-profile" class="button secondary" type="button">Remove participant</button>
+          <p id="remove-error" class="action-error" role="alert" hidden></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="profile-dialog" aria-labelledby="form-title">
+    <form id="profile-form">
+      <h2 id="form-title">Create profile</h2>
+      <div class="field">
+        <label for="display-name">Display name (required)</label>
+        <input id="display-name" name="name" required maxlength="80" autofocus>
+      </div>
+      <div class="field">
+        <label for="bio">Short bio (optional)</label>
+        <textarea id="bio" name="bio" rows="4" maxlength="280" aria-describedby="bio-limit"></textarea>
+        <small id="bio-limit">Up to 280 characters</small>
+      </div>
+      <fieldset class="editor-section">
+        <legend>Gift interests</legend>
+        <div id="interest-options" class="interest-options"></div>
+        <div class="field">
+          <label for="custom-category">Custom category</label>
+          <div class="inline-actions">
+            <input id="custom-category" maxlength="40">
+            <button id="add-category" class="button secondary" type="button">Add category</button>
+          </div>
+          <p id="category-error" role="alert" hidden>Enter a category name.</p>
+        </div>
+      </fieldset>
+      <fieldset class="editor-section">
+        <legend>Gift ideas</legend>
+        <div id="idea-editors"></div>
+        <button id="add-idea" class="button secondary" type="button">Add gift idea</button>
+      </fieldset>
+      <p id="save-error" role="alert" hidden></p>
+      <div class="form-actions">
+        <button id="cancel" class="button secondary" type="button">Cancel</button>
+        <button id="save-profile" class="button primary" type="submit">Create profile</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="assignment-dialog" aria-labelledby="assignment-title">
+    <h2 id="assignment-title">Your assignment</h2>
+    <form id="reveal-form">
+      <label class="field">Select your name
+        <select id="giver" required></select>
+      </label>
+      <button class="button primary" type="submit">Reveal assignment</button>
+    </form>
+    <div id="assignment-result" hidden>
+      <p>You’re giving a gift to</p>
+      <h3 id="recipient-name" tabindex="-1"></h3>
+      <button id="hide-assignment" class="button primary" type="button">Hide assignment</button>
+      <details id="recipient-details">
+        <summary>View gift preferences</summary>
+        <div id="recipient-preferences"></div>
+      </details>
+    </div>
+    <button id="close-assignments" class="button secondary" type="button">Close</button>
+  </dialog>
+  <template id="idea-template">
+    <fieldset class="idea-editor">
+      <legend>Gift idea</legend>
+      <label class="field">Name (required)
+        <input class="idea-name" required maxlength="100">
+      </label>
+      <label class="field">Category
+        <select class="idea-category" required></select>
+      </label>
+      <label class="field">Notes (optional)
+        <textarea class="idea-notes" rows="2" maxlength="300" placeholder="Size, color, or other details"></textarea>
+      </label>
+      <label class="field">Product link (optional)
+        <input class="idea-link" type="url" placeholder="https://">
+      </label>
+      <div class="idea-picture">
+        <div class="gift-media" aria-label="Picture preview"></div>
+        <div class="picture-fields">
+          <label class="field">Image URL (optional)
+            <input class="image-url" type="url" placeholder="https://">
+          </label>
+          <label class="field">Or upload a picture (optional)
+            <input class="image-file" type="file" accept="image/jpeg,image/png,image/webp">
+            <small>JPEG, PNG, or WebP up to 5 MB</small>
+          </label>
+          <button class="button secondary clear-picture" type="button" hidden>Remove picture</button>
+          <p class="image-error" role="alert" hidden></p>
+        </div>
+      </div>
+      <button class="button secondary remove-idea" type="button">Remove idea</button>
+    </fieldset>
+  </template>
+</body>
+</html>

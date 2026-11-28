@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit Converter | Home Portal</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="./converter.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../"><span class="mark" aria-hidden="true">▦</span> Home Portal</a>
+    </div>
+  </header>
+  <main class="wrap demo">
+    <h1>Unit Converter</h1>
+    <p>Convert lengths between metric and US customary units.</p>
+    <form class="card">
+      <label class="field">Length
+        <input id="amount" type="number" value="1" min="0" step="any" required>
+      </label>
+      <div class="units">
+        <label class="field">From
+          <select id="from">
+            <option value="m">Meters</option>
+            <option value="cm">Centimeters</option>
+            <option value="ft">Feet</option>
+            <option value="in">Inches</option>
+          </select>
+        </label>
+        <label class="field">To
+          <select id="to">
+            <option value="m">Meters</option>
+            <option value="cm">Centimeters</option>
+            <option value="ft" selected>Feet</option>
+            <option value="in">Inches</option>
+          </select>
+        </label>
+      </div>
+      <button class="button primary" type="submit">Convert</button>
+      <output for="amount from to"></output>
+    </form>
+  </main>
+</body>
+</html>
