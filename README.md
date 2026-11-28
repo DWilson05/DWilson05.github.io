@@ -1,69 +1,49 @@
-Track Team Roster Website
+# Home Portal
 
-A responsive and interactive website to showcase track team members. Built with HTML, CSS, and JavaScript.
+A static project directory with search, category filters, and a browser-only unit converter. The site has no runtime dependencies or build step.
 
-Features
+## Preview locally
 
-Search bar at the top to quickly find athletes by name (with auto-scroll to their profile).
+From the parent of the repository folder, with the folder named `home-portal`, run:
 
-Team roster cards with athlete photos, events, strengths, and descriptions.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-Hover effects: profile pictures expand and reveal more detail with text resizing.
+On Windows, use `py -m http.server 8000 --bind 127.0.0.1` if the `python3` command is unavailable. Open [localhost:8000/home-portal/](http://localhost:8000/home-portal/). Serving via HTTP lets the homepage load the JSON catalog and reproduces the GitHub Pages project path.
 
-Image popup modal: click on any athlete photo to enlarge it.
+## Add a project
 
-Roster separation: distinct sections for men’s and women’s teams with styled banners.
+Append an entry to the array in `data/projects.json`:
 
-About Me / Resume section at the bottom with a project description and photo.
+```json
+{
+  "title": "Unit Converter",
+  "category": "Web Apps",
+  "description": "Convert between metric and US customary units of length in your browser.",
+  "tags": ["JavaScript", "Utility"],
+  "sample": true,
+  "demo": "./demos/unit-converter/"
+}
+```
 
-Custom styling: dark background with gold highlights and team colors.
+Choose `Web Apps`, `School Projects`, or `Write-ups` for `category`. Use `sample: true` for example entries and omit it for regular projects. The optional `demo`, `source`, and `writeup` fields accept paths relative to the homepage or full HTTP(S) URLs, including demo URLs from other repositories. Omit unused fields.
 
-Project Structure
-DWilson05.github.io/
-│── index.html        # Main HTML file
-│── style.css         # Styling for the page
-│── script.js         # JavaScript for search and image modal
-│── Photos/           # Folder containing team member photos
-│── README.md         # Project documentation
+For a bundled demo, create `demos/your-demo/index.html` alongside any files it needs. Link to it with `"./demos/your-demo/"`. From that demo page, use `../../` to link back to the portal. Preview the card and its links, then commit the catalog and demo together from the repository root:
 
-Getting Started
-View Online
+```sh
+git add data/projects.json demos/your-demo/
+git commit -m "Add your demo to Home Portal"
+git push origin main
+```
 
-This site is hosted on GitHub Pages:
-Live Demo Link
+For a link-only project, stage just `data/projects.json`.
 
-Run Locally
+## Publish on GitHub Pages
 
-Clone this repo:
+1. Create an empty public GitHub repository named `home-portal`. Add it as the `origin` remote if needed.
+2. Commit the initial site files and run `git push -u origin main`.
+3. In the repository, open **Settings → Pages**. Choose **Deploy from a branch**, select **main** and **/(root)**, then save.
+4. Open the Pages URL shown by GitHub. The default format is `https://YOUR-USERNAME.github.io/home-portal/`. Later pushes to `main` publish updates.
 
-git clone https://github.com/<DWilson05>/DWilson05.git
-cd DWilson05
-
-
-Open index.html in your browser.
-
-Technologies Used
-
-HTML5 – structure of the site
-
-CSS3 – custom styling and animations
-
-JavaScript (Vanilla) – search functionality, image popup modal
-
-GitHub Pages – hosting
-
-Future Improvements
-
-Add dynamic data (e.g., load roster from a JSON file).
-
-Include a contact form to collect visitor feedback.
-
-Store user input or roster updates in a backend or database.
-
-Make the About Me section more interactive with collapsible panels.
-
-Author
-
-Damon Wilson
-Track athlete & developer
-Building this project to combine passion for sports and coding.
+Keep demo files and project data suitable for a public repository. Link to separately hosted apps when they require a backend.

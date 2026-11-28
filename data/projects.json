@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Unit Converter",
+    "category": "Web Apps",
+    "description": "Convert between metric and US customary units of length in your browser.",
+    "tags": ["JavaScript", "Utility"],
+    "sample": true,
+    "demo": "./demos/unit-converter/"
+  },
+  {
+    "title": "Circuit Board Inspection",
+    "category": "School Projects",
+    "description": "An image inspection pipeline that detects regions of interest and reads labels from cropped images.",
+    "tags": ["Computer Vision", "YOLO", "OCR"],
+    "sample": true
+  },
+  {
+    "title": "Documenting a Detection Pipeline",
+    "category": "Write-ups",
+    "description": "An example entry for a technical write-up about image capture, detection, and label extraction.",
+    "tags": ["Technical Writing", "Computer Vision"],
+    "sample": true
+  },
+  {
+    "title": "Secret Santa",
+    "category": "Web Apps",
+    "description": "Create and edit profiles for your Secret Santa group in your browser.",
+    "tags": ["JavaScript", "Holiday"],
+    "demo": "./demos/secret-santa/"
+  },
+  {
+    "title": "Track Team Roster",
+    "category": "School Projects",
+    "description": "Browse a track team roster with athlete profiles, photo galleries, and name search.",
+    "tags": ["HTML", "CSS", "JavaScript"],
+    "demo": "./demos/track-team-roster/"
+  }
+]
